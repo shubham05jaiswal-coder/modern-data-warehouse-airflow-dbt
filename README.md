@@ -127,3 +127,39 @@ Python validates required columns, nulls, duplicate IDs, non-negative quantities
 ## Suggested topics
 
 `data-engineering` `apache-airflow` `dbt` `postgresql` `python` `etl` `data-warehouse` `docker` `analytics`
+
+
+## Portfolio walkthrough
+
+Use this sequence when presenting the project in an interview:
+
+1. Explain why raw operational CSV data is separated from analytics-ready models.
+2. Walk through the Python ingestion and validation step, including how invalid rows are handled.
+3. Show the Airflow `warehouse_pipeline` DAG and explain task dependencies and reruns.
+4. Show the dbt staging, dimension, fact, and daily-sales models.
+5. Run `pytest -q`, then `dbt test` in the configured dbt environment, and explain what each test protects.
+6. Query `analytics.mart_daily_sales` and explain the business meaning of each metric.
+
+## Evidence to add before sharing with recruiters
+
+Capture your own screenshots and save them under `docs/screenshots/`:
+
+- Airflow DAG graph after a successful run.
+- Airflow task log showing the ingestion and dbt steps.
+- dbt lineage graph or generated documentation.
+- Terminal output from `pytest -q` and `dbt test`.
+- SQL query result from `analytics.mart_daily_sales`.
+
+Do not add mock screenshots or claim a successful run until you have executed it locally. A useful evidence caption should state the command, environment, and observed result.
+
+## Reproducibility and limitations
+
+- Sample data is synthetic and intentionally small; it is for demonstration, not performance benchmarking.
+- The documented Docker workflow is the intended end-to-end path. Verify it on your machine before describing the full stack as tested.
+- The current model assumes one row per `order_id`; adapt the grain and key if the source contains order lines.
+- Keep local credentials in `.env`; commit only `.env.example` with placeholder values.
+
+## Continuous integration
+
+The GitHub Actions workflow in `.github/workflows/ci.yml` installs the Python requirements and runs the ingestion unit tests on pushes and pull requests. It does not claim to validate the Docker/Airflow/dbt integration stack; run that integration locally using the Quick start instructions.
+
