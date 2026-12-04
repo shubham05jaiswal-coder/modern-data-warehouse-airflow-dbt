@@ -1,8 +1,8 @@
-name: Python tests
+name: Data warehouse CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "portfolio/**"]
   pull_request:
     branches: [main]
 
@@ -10,17 +10,25 @@ permissions:
   contents: read
 
 jobs:
-  unit-tests:
+  python-and-dbt-checks:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install dependencies
-        run: python -m pip install -r requirements.txt
+
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
       - name: Run ingestion unit tests
-        run: pytest -q
+        run: python -m pytest -q
+
+      - name: Parse dbt project
+        run: dbt parse --project-dir dbt --profiles-dir dbt
