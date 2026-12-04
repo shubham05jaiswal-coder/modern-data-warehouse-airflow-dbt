@@ -1,0 +1,19 @@
+-- Create these measures on the imported mart_daily_sales table.
+
+Total Revenue =
+SUM ( mart_daily_sales[gross_revenue] )
+
+Completed Orders =
+SUM ( mart_daily_sales[completed_order_count] )
+
+Units Sold =
+SUM ( mart_daily_sales[units_sold] )
+
+Weighted Average Order Value =
+DIVIDE ( [Total Revenue], [Completed Orders], 0 )
+
+Average Daily Revenue =
+AVERAGEX (
+    VALUES ( mart_daily_sales[order_date] ),
+    CALCULATE ( [Total Revenue] )
+)
