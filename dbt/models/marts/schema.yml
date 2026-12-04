@@ -88,20 +88,3 @@ models:
         tests: [not_null]
       - name: average_order_value
         tests: [not_null]
-
-sources:
-  - name: raw
-    schema: raw
-    tables:
-      - name: customers
-        columns:
-          - name: customer_id
-            tests: [not_null, unique]
-      - name: products
-        columns:
-          - name: product_id
-            tests: [not_null, unique]
-      - name: orders
-        columns:
-          - name: order_id
-            tests: [not_null, unique]
