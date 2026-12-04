@@ -28,7 +28,7 @@ jobs:
           python -m pip install -r requirements.txt
 
       - name: Run ingestion unit tests
-        run: pytest -q
+        run: python -m pytest -q
 
       - name: Parse dbt project
         run: dbt parse --project-dir dbt --profiles-dir dbt
